@@ -87,7 +87,7 @@ class IoReactNativeJwt: NSObject {
             let fixlenS = Asn1IntegerConversion.toRaw(varlenS, of: coordinateOctetLength)
             let sign = fixlenR + fixlenS
             resolve(String(
-                decoding: Data(sign).base64EncodedData(),
+                decoding: sign.base64EncodedData(),
                 as: UTF8.self
               ))
 
